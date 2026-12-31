@@ -53,7 +53,7 @@ export function SanctuaryPage() {
   return (
     <div>
       <HeroScene
-        imageSrc="/assets/sanctuary-backdrop.jpg"
+        imageSrc={`${import.meta.env.BASE_URL}assets/sanctuary-backdrop.jpg`}
         imageAlt="Panorama del santuario mágico al crepúsculo"
         eyebrow={`Nivel ${sanctuaryLevel} · Refugio Personal`}
         title={sanctuaryName}

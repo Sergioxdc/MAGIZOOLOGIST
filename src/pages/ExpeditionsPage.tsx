@@ -80,7 +80,7 @@ export function ExpeditionsPage() {
   return (
     <div>
       <HeroScene
-        imageSrc="/assets/exploration-backdrop.jpg"
+        imageSrc={`${import.meta.env.BASE_URL}assets/exploration-backdrop.jpg`}
         imageAlt="Senderos antiguos del Bosque de los Susurros"
         eyebrow={`Fase 8 · Equipos de hasta ${GAME_RULES.MAX_TEAM_SIZE} criaturas`}
         title="Expediciones del Códice"

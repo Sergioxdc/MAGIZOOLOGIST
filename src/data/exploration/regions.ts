@@ -15,7 +15,7 @@ export const WORLD_REGIONS: readonly WorldRegion[] = [
     difficultyLabel: 'Inicial',
     accentColor: '#57d6c0',
     gradientBg: 'linear-gradient(135deg, #102a27 0%, #1d3c2e 55%, #0c1918 100%)',
-    illustrationSrc: '/assets/exploration-backdrop.jpg',
+    illustrationSrc: `${import.meta.env.BASE_URL}assets/exploration-backdrop.jpg`,
     isImplemented: true,
     isUnlockedByDefault: true,
     potentialSpeciesIds: ['brillin', 'ramafiel', 'velumbrio', 'rocadraco', 'lunacorno'],

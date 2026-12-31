@@ -49,7 +49,7 @@ export function App() {
   }, [isProfileHydrated, isCreaturesHydrated, ownerId, sanctuaryName, hydrateSanctuary, hydrateIdle, hydrateIncubation]);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AppRoutes />
     </BrowserRouter>
   );

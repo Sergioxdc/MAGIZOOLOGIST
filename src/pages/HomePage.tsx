@@ -12,7 +12,7 @@ export function HomePage() {
   return (
     <div>
       <HeroScene
-        imageSrc="/assets/sanctuary-backdrop.jpg"
+        imageSrc={`${import.meta.env.BASE_URL}assets/sanctuary-backdrop.jpg`}
         imageAlt="Santuario mágico entre arcos de piedra y bosque crepuscular"
         eyebrow="Fase 1 · Cimientos del Juego"
         title={`Bienvenido, ${profile.displayName}`}

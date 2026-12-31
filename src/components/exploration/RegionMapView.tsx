@@ -81,7 +81,7 @@ export function RegionMapView({ region, onBack }: RegionMapViewProps) {
       <div className="interactive-map-shell">
         <img
           className="interactive-map-bg"
-          src={region.illustrationSrc ?? '/assets/exploration-backdrop.jpg'}
+          src={region.illustrationSrc ?? `${import.meta.env.BASE_URL}assets/exploration-backdrop.jpg`}
           alt={`Mapa ilustrado de ${region.name}`}
         />
         <div className="interactive-map-scrim" />
