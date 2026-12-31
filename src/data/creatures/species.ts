@@ -373,7 +373,7 @@ export const INITIAL_SPECIES: readonly CreatureSpecies[] = [
         reason: 'Las travesuras constantes de Brillín ponen a prueba su paciencia.',
       },
     ],
-    illustrationSrc: `${import.meta.env.BASE_URL}assets/creatures/rocadraco.svg`,
+    illustrationSrc: `${import.meta.env.BASE_URL}assets/creatures/rocadraco.jpg`,
     variocolorFilter: 'hue-rotate(190deg) saturate(1.55) brightness(1.08)',
     variocolorAccent: '#f7b267',
   },
