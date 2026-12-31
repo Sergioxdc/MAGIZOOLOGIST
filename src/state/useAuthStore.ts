@@ -60,6 +60,12 @@ function resetToLocalTimeAuthority(): void {
   });
 }
 
+function getAuthRedirectUrl(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const base = import.meta.env.BASE_URL || '/';
+  return new URL(base, window.location.origin).toString();
+}
+
 export const useAuthStore = create<AuthSyncState>((set, get) => ({
   session: null,
   user: null,
@@ -137,7 +143,12 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
     }
 
     set({ isLoading: true, statusMessage: null });
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const emailRedirectTo = getAuthRedirectUrl();
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: emailRedirectTo ? { emailRedirectTo } : undefined,
+    });
     if (error) {
       set({ isLoading: false, statusMessage: { ok: false, text: error.message } });
       return false;
@@ -230,7 +241,7 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
       hasRemoteSave: null,
       remoteLatestUpdatedAt: null,
       cloudRestorePreview: null,
-      statusMessage: { ok: true, text: 'Sesión cerrada. Has vuelto al modo local.' },
+      statusMessage: { ok: true, text: 'Sesión cerrada correctamente.' },
     });
   },
 
@@ -241,7 +252,11 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
       return false;
     }
     set({ isLoading: true, statusMessage: null });
-    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    const redirectTo = getAuthRedirectUrl();
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email,
+      redirectTo ? { redirectTo } : undefined
+    );
     set({
       isLoading: false,
       statusMessage: error
