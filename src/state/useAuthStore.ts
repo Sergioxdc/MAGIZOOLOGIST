@@ -34,6 +34,7 @@ interface AuthSyncState {
   remoteLatestUpdatedAt: string | null;
   cloudRestorePreview: FullCloudSavePayload | null;
   lastSyncedAt: string | null;
+  authInitialized: boolean;
   isLoading: boolean;
   statusMessage: { ok: boolean; text: string } | null;
 
@@ -68,12 +69,16 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
   remoteLatestUpdatedAt: null,
   cloudRestorePreview: null,
   lastSyncedAt: null,
+  authInitialized: false,
   isLoading: false,
   statusMessage: null,
 
   initializeAuth: async () => {
     const supabase = getSupabaseClient();
-    if (!supabase) return;
+    if (!supabase) {
+      set({ authInitialized: true });
+      return;
+    }
 
     set({ isLoading: true });
     try {
@@ -120,7 +125,7 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
         });
       }
     } finally {
-      set({ isLoading: false });
+      set({ isLoading: false, authInitialized: true });
     }
   },
 
