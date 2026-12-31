@@ -66,6 +66,68 @@ function getAuthRedirectUrl(): string | undefined {
   return new URL(base, window.location.origin).toString();
 }
 
+const LOCAL_MODULE_KEYS = [
+  'player-profile',
+  'creatures-module-v2',
+  'sanctuary-module-v4',
+  'inventory-module-v7',
+  'exploration-module-v3',
+  'idle-module-v5',
+  'incubation-module-v6',
+  'expeditions-module-v8',
+  'progression-module-v1',
+] as const;
+
+async function applyCloudSnapshotToStores(
+  snapshot: FullCloudSavePayload,
+  cloudProfile: CloudProfileRow | null
+): Promise<void> {
+  const adapter = getStorageAdapter();
+
+  if (cloudProfile) {
+    await useGameStore
+      .getState()
+      .updateProfileNames(cloudProfile.display_name, cloudProfile.sanctuary_name);
+  }
+
+  const creaturesState = {
+    collection: snapshot.creatures,
+    bestiary: snapshot.bestiary ?? {},
+  };
+  await adapter.setItem('creatures-module-v2', creaturesState);
+  useCreaturesStore.setState({ ...creaturesState, isHydrated: true });
+
+  if (snapshot.sanctuary) {
+    await adapter.setItem('sanctuary-module-v4', snapshot.sanctuary);
+    useSanctuaryStore.setState({ ...snapshot.sanctuary, isHydrated: true });
+  }
+  if (snapshot.inventory) {
+    await adapter.setItem('inventory-module-v7', snapshot.inventory);
+    useInventoryStore.setState({ ...snapshot.inventory, isHydrated: true });
+  }
+  if (snapshot.exploration) {
+    await adapter.setItem('exploration-module-v3', snapshot.exploration);
+    useExplorationStore.setState({ ...snapshot.exploration, isHydrated: true });
+  }
+  if (snapshot.idle) {
+    await adapter.setItem('idle-module-v5', snapshot.idle);
+    useIdleStore.setState({ ...snapshot.idle, isHydrated: true });
+  }
+  if (snapshot.incubation) {
+    await adapter.setItem('incubation-module-v6', snapshot.incubation);
+    useIncubationStore.setState({ ...snapshot.incubation, isHydrated: true });
+  }
+  if (snapshot.expeditions) {
+    await adapter.setItem('expeditions-module-v8', snapshot.expeditions);
+    useExpeditionsStore.setState({ ...snapshot.expeditions, isHydrated: true });
+  }
+}
+
+async function clearLocalModuleStorage(): Promise<void> {
+  const adapter = getStorageAdapter();
+  await Promise.all(LOCAL_MODULE_KEYS.map((key) => adapter.removeItem(key)));
+}
+
 export const useAuthStore = create<AuthSyncState>((set, get) => ({
   session: null,
   user: null,
@@ -99,8 +161,12 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
           localProfile.displayName,
           localProfile.sanctuaryName
         );
-        if (profRes.ok && profRes.data) {
-          set({ cloudProfile: profRes.data });
+        const loadedProfile = profRes.ok && profRes.data ? profRes.data : null;
+        if (loadedProfile) {
+          set({ cloudProfile: loadedProfile });
+          await useGameStore
+            .getState()
+            .updateProfileNames(loadedProfile.display_name, loadedProfile.sanctuary_name);
         }
         await get().refreshServerTime();
         const saveInfo = await checkCloudSaveExists(session.user.id);
@@ -109,6 +175,13 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
             hasRemoteSave: saveInfo.data.hasSave,
             remoteLatestUpdatedAt: saveInfo.data.latestUpdatedAt,
           });
+          if (saveInfo.data.hasSave) {
+            const fullRes = await fetchFullCloudSave(session.user.id);
+            if (fullRes.ok && fullRes.data) {
+              await applyCloudSnapshotToStores(fullRes.data, loadedProfile);
+              set({ lastSyncedAt: fullRes.data.latestUpdatedAt });
+            }
+          }
         }
       } else {
         resetToLocalTimeAuthority();
@@ -208,19 +281,37 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
       localProfile.displayName,
       localProfile.sanctuaryName
     );
+    const loadedProfile = profRes.ok ? profRes.data ?? null : null;
+    if (loadedProfile) {
+      await useGameStore
+        .getState()
+        .updateProfileNames(loadedProfile.display_name, loadedProfile.sanctuary_name);
+    }
     await get().refreshServerTime();
     const saveInfo = await checkCloudSaveExists(data.session.user.id);
+
+    let lastSyncedAt: string | null = null;
+    if (saveInfo.ok && saveInfo.data?.hasSave) {
+      const fullRes = await fetchFullCloudSave(data.session.user.id);
+      if (fullRes.ok && fullRes.data) {
+        await applyCloudSnapshotToStores(fullRes.data, loadedProfile);
+        lastSyncedAt = fullRes.data.latestUpdatedAt;
+      }
+    }
 
     set({
       session: data.session,
       user: data.session.user,
-      cloudProfile: profRes.ok ? profRes.data ?? null : null,
+      cloudProfile: loadedProfile,
       hasRemoteSave: saveInfo.ok ? saveInfo.data?.hasSave ?? null : null,
       remoteLatestUpdatedAt: saveInfo.ok ? saveInfo.data?.latestUpdatedAt ?? null : null,
+      lastSyncedAt,
       isLoading: false,
       statusMessage: {
         ok: true,
-        text: 'Sesión iniciada. Autoridad temporal conectada al servidor.',
+        text: lastSyncedAt
+          ? 'Sesión iniciada y partida cargada desde Supabase.'
+          : 'Sesión iniciada correctamente.',
       },
     });
     return true;
@@ -233,6 +324,7 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
     }
     resetToLocalTimeAuthority();
     useSocialStore.getState().resetSocialState();
+    await clearLocalModuleStorage();
     set({
       session: null,
       user: null,
@@ -241,6 +333,7 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
       hasRemoteSave: null,
       remoteLatestUpdatedAt: null,
       cloudRestorePreview: null,
+      lastSyncedAt: null,
       statusMessage: { ok: true, text: 'Sesión cerrada correctamente.' },
     });
   },
@@ -499,39 +592,7 @@ export const useAuthStore = create<AuthSyncState>((set, get) => ({
 
     set({ isLoading: true, statusMessage: null });
     try {
-      const adapter = getStorageAdapter();
-      // Persistir de forma explícita y actualizar los 7 stores sin mezclar cuentas previas
-      const creaturesState = {
-        collection: preview.creatures,
-        bestiary: preview.bestiary ?? {},
-      };
-      await adapter.setItem('creatures-module-v2', creaturesState);
-      useCreaturesStore.setState({ ...creaturesState, isHydrated: true });
-
-      if (preview.sanctuary) {
-        await adapter.setItem('sanctuary-module-v4', preview.sanctuary);
-        useSanctuaryStore.setState({ ...preview.sanctuary, isHydrated: true });
-      }
-      if (preview.inventory) {
-        await adapter.setItem('inventory-module-v7', preview.inventory);
-        useInventoryStore.setState({ ...preview.inventory, isHydrated: true });
-      }
-      if (preview.exploration) {
-        await adapter.setItem('exploration-module-v3', preview.exploration);
-        useExplorationStore.setState({ ...preview.exploration, isHydrated: true });
-      }
-      if (preview.idle) {
-        await adapter.setItem('idle-module-v5', preview.idle);
-        useIdleStore.setState({ ...preview.idle, isHydrated: true });
-      }
-      if (preview.incubation) {
-        await adapter.setItem('incubation-module-v6', preview.incubation);
-        useIncubationStore.setState({ ...preview.incubation, isHydrated: true });
-      }
-      if (preview.expeditions) {
-        await adapter.setItem('expeditions-module-v8', preview.expeditions);
-        useExpeditionsStore.setState({ ...preview.expeditions, isHydrated: true });
-      }
+      await applyCloudSnapshotToStores(preview, get().cloudProfile);
 
       const now = (await get().refreshServerTime()) ?? new Date().toISOString();
       set({
