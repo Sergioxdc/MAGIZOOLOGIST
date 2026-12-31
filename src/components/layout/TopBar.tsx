@@ -1,11 +1,14 @@
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { LogIn, UserRound } from 'lucide-react';
 import { NAV_SECTIONS } from '@/app/navigation';
 import { BrandEmblemIcon } from '@/components/icons/MagizoologistIcons';
 import { useAuthStore } from '@/state/useAuthStore';
+import { useGameStore } from '@/state/useGameStore';
 
 export function TopBar() {
   const { pathname } = useLocation();
   const user = useAuthStore((state) => state.user);
+  const displayName = useGameStore((state) => state.profile.displayName);
 
   const currentSection =
     NAV_SECTIONS.find((section) => section.path === pathname) ?? NAV_SECTIONS[0];
@@ -23,16 +26,22 @@ export function TopBar() {
       </div>
 
       <div className="topbar-right">
-        <span className="status-pill gold hide-mobile">
-          Fase 9.2 · Social
-        </span>
-        <span className="status-pill" title="Estado de sesión">
-          <span
-            className="status-dot"
-            style={user ? undefined : { background: 'var(--accent-gold)', boxShadow: '0 0 8px var(--accent-gold)' }}
-          />
-          {user ? 'Conectado' : 'Modo local PWA'}
-        </span>
+        {user ? (
+          <Link to="/perfil" className="status-pill" style={{ textDecoration: 'none' }} title="Tu cuenta">
+            <span className="status-dot" />
+            <UserRound size={13} />
+            <span>{displayName}</span>
+          </Link>
+        ) : (
+          <Link
+            to="/perfil"
+            className="btn-arcane"
+            style={{ padding: '6px 12px', fontSize: 12.5, textDecoration: 'none' }}
+          >
+            <LogIn size={14} />
+            <span>Iniciar sesión</span>
+          </Link>
+        )}
       </div>
     </header>
   );

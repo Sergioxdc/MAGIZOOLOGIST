@@ -127,10 +127,10 @@ export const NAV_SECTIONS: readonly NavSectionItem[] = [
   },
   {
     id: 'perfil',
-    label: 'Perfil',
-    shortLabel: 'Perfil',
+    label: 'Cuenta y Perfil',
+    shortLabel: 'Cuenta',
     path: '/perfil',
-    subtitle: 'Identidad, progreso y futura sincronización',
+    subtitle: 'Iniciar sesión, progreso y guardado en la nube',
     group: 'gestion',
     icon: UserRound,
   },

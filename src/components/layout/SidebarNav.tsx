@@ -1,11 +1,13 @@
 import { NavLink } from 'react-router-dom';
 import { NAV_GROUPS, NAV_SECTIONS } from '@/app/navigation';
 import { BrandEmblemIcon } from '@/components/icons/MagizoologistIcons';
+import { useAuthStore } from '@/state/useAuthStore';
 import { useGameStore } from '@/state/useGameStore';
 import { useSocialStore } from '@/state/useSocialStore';
 
 export function SidebarNav() {
   const profile = useGameStore((state) => state.profile);
+  const user = useAuthStore((state) => state.user);
   const unreadCount = useSocialStore((state) => state.unreadCount);
 
   return (
@@ -59,12 +61,12 @@ export function SidebarNav() {
         })}
       </nav>
 
-      <div className="sidebar-footer">
+      <NavLink to="/perfil" className="sidebar-footer" style={{ textDecoration: 'none' }}>
         <div className="sidebar-footer-title">{profile.displayName}</div>
         <div className="sidebar-footer-meta">
-          {profile.sanctuaryName} · Fase 1
+          {profile.sanctuaryName} · {user ? 'Conectado' : 'Iniciar sesión'}
         </div>
-      </div>
+      </NavLink>
     </aside>
   );
 }

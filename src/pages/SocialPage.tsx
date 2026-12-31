@@ -184,13 +184,13 @@ export function SocialPage() {
         />
         <div className="panel" style={{ padding: '1.5rem', maxWidth: 640 }}>
           <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Users size={20} /> Conexión multijugador en Supabase
+            <Users size={20} /> Inicia sesión para jugar en línea
           </h2>
           <p className="panel-subtitle" style={{ marginTop: '0.5rem', marginBottom: '1rem' }}>
-            Las funciones sociales no están simuladas localmente: utilizan políticas RLS y funciones RPC en el proyecto real MAGIZOOLOGIST.
+            Conecta tu cuenta para añadir amigos, visitar santuarios, unirte a gremios, comerciar en el mercado y formar grupos cooperativos.
           </p>
-          <Link to="/perfil" className="btn btn-primary">
-            Ir a Perfil e iniciar sesión
+          <Link to="/perfil" className="btn-arcane" style={{ textDecoration: 'none', width: 'fit-content' }}>
+            Iniciar sesión o crear cuenta
           </Link>
         </div>
       </div>
