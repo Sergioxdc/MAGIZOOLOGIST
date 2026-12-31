@@ -1,0 +1,86 @@
+import type { SanctuaryHabitat } from '@/core/types';
+
+export function createInitialHabitats(): SanctuaryHabitat[] {
+  return [
+    {
+      id: 'hab-claro-natural',
+      type: 'claro_natural',
+      name: 'Claro Natural',
+      description:
+        'Pradera abierta salpicada de guijarros brillantes y linternas cálidas donde las criaturas curiosas disfrutan explorando.',
+      ambientConditions: 'Luz suave · Objetos luminosos · Brisa templada',
+      gradientBg: 'linear-gradient(135deg, #1b382e 0%, #2a4733 52%, #13221c 100%)',
+      accentColor: '#f2c86b',
+      capacity: 3,
+      upgradeLevel: 1,
+      preferredSpeciesIds: ['brillin'],
+      compatibleSpeciesIds: ['brillin', 'ramafiel', 'lunacorno'],
+      residentCreatureIds: [],
+      harmonyLevel: 76,
+    },
+    {
+      id: 'hab-refugio-boscoso',
+      type: 'refugio_boscoso',
+      name: 'Refugio Boscoso',
+      description:
+        'Arboleda densa y silenciosa tapizada de helechos y musgo húmedo, ideal para especies tímidas y botánicas.',
+      ambientConditions: 'Vegetación abundante · Humedad serena · Sombra parcial',
+      gradientBg: 'linear-gradient(135deg, #102a23 0%, #1d4434 55%, #0b1b17 100%)',
+      accentColor: '#63d1a2',
+      capacity: 3,
+      upgradeLevel: 1,
+      preferredSpeciesIds: ['ramafiel'],
+      compatibleSpeciesIds: ['ramafiel', 'brillin', 'velumbrio'],
+      residentCreatureIds: [],
+      harmonyLevel: 80,
+    },
+    {
+      id: 'hab-gruta-rocosa',
+      type: 'gruta_rocosa',
+      name: 'Gruta Rocosa',
+      description:
+        'Recinto amplio de terrazas de pizarra, repisas altas y muros escarpados para criaturas robustas y territoriales.',
+      ambientConditions: 'Terreno rocoso · Repisas elevadas · Eco moderado',
+      gradientBg: 'linear-gradient(135deg, #242b33 0%, #3d4349 55%, #161b20 100%)',
+      accentColor: '#e8a86b',
+      capacity: 2,
+      upgradeLevel: 1,
+      preferredSpeciesIds: ['rocadraco'],
+      compatibleSpeciesIds: ['rocadraco', 'velumbrio'],
+      residentCreatureIds: [],
+      harmonyLevel: 74,
+    },
+    {
+      id: 'hab-estanque-magico',
+      type: 'estanque_magico',
+      name: 'Estanque Mágico',
+      description:
+        'Poza de reflejos plateados rodeada de arcos antiguos donde flota una calma arcana extraordinaria.',
+      ambientConditions: 'Calma profunda · Atmósfera mágica · Agua cristalina',
+      gradientBg: 'linear-gradient(135deg, #102836 0%, #1e3f52 55%, #0a1821 100%)',
+      accentColor: '#8ad8ff',
+      capacity: 2,
+      upgradeLevel: 1,
+      preferredSpeciesIds: ['lunacorno'],
+      compatibleSpeciesIds: ['lunacorno', 'ramafiel', 'brillin'],
+      residentCreatureIds: [],
+      harmonyLevel: 85,
+    },
+    {
+      id: 'hab-refugio-nocturno',
+      type: 'refugio_nocturno',
+      name: 'Refugio Nocturno',
+      description:
+        'Rincón resguardado en penumbra con ramas elevadas y muros antiguos pensados para especies sigilosas.',
+      ambientConditions: 'Penumbra protegida · Silencio · Atalayas altas',
+      gradientBg: 'linear-gradient(135deg, #16182c 0%, #2a2444 55%, #0c0e1a 100%)',
+      accentColor: '#b79eff',
+      capacity: 2,
+      upgradeLevel: 1,
+      preferredSpeciesIds: ['velumbrio'],
+      compatibleSpeciesIds: ['velumbrio', 'rocadraco', 'lunacorno'],
+      residentCreatureIds: [],
+      harmonyLevel: 78,
+    },
+  ];
+}

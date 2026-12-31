@@ -1,0 +1,46 @@
+:root {
+  /* Paleta mágica de bosque crepuscular y oro antiguo */
+  --bg-abyss: #060d0d;
+  --bg-forest-deep: #0b1616;
+  --bg-sanctuary: #102120;
+  --surface-glass: rgba(11, 24, 23, 0.72);
+  --surface-glass-strong: rgba(9, 20, 19, 0.88);
+  --surface-card: rgba(16, 33, 31, 0.66);
+  --surface-card-hover: rgba(22, 46, 43, 0.78);
+
+  /* Bordes y filigranas */
+  --border-subtle: rgba(217, 171, 86, 0.16);
+  --border-gold: rgba(217, 171, 86, 0.36);
+  --border-teal: rgba(78, 211, 188, 0.28);
+
+  /* Acentos */
+  --accent-gold: #d9ab56;
+  --accent-gold-bright: #f2d998;
+  --accent-gold-muted: #9e7631;
+  --accent-teal: #57d6c0;
+  --accent-teal-soft: rgba(87, 214, 192, 0.14);
+  --accent-amber-glow: rgba(242, 184, 75, 0.16);
+
+  /* Tipografía e ink */
+  --text-primary: #f3ecda;
+  --text-secondary: #b4c4bd;
+  --text-muted: #7f948e;
+
+  /* Fuentes */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Dimensiones de shell */
+  --sidebar-width: 268px;
+  --topbar-height: 68px;
+  --mobile-nav-height: 66px;
+
+  /* Radios y sombras */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-ambient: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-gold-glow: 0 0 28px rgba(217, 171, 86, 0.12);
+  --shadow-teal-glow: 0 0 24px rgba(87, 214, 192, 0.14);
+}

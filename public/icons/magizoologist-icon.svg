@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#173834"/>
+      <stop offset="65%" stop-color="#0b1918"/>
+      <stop offset="100%" stop-color="#050b0b"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6df9b"/>
+      <stop offset="50%" stop-color="#d8a84f"/>
+      <stop offset="100%" stop-color="#9e7127"/>
+    </linearGradient>
+    <radialGradient id="gem" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#9ff7e4"/>
+      <stop offset="55%" stop-color="#2ea895"/>
+      <stop offset="100%" stop-color="#0e4a44"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="46" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.55"/>
+  <circle cx="64" cy="64" r="39" stroke="#5bd4bc" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.4"/>
+  <!-- Símbolo original de brújula y huevo rúnico -->
+  <path d="M64 20 L69 32 L64 29 L59 32 Z" fill="url(#gold)"/>
+  <path d="M64 108 L69 96 L64 99 L59 96 Z" fill="url(#gold)"/>
+  <path d="M20 64 L32 59 L29 64 L32 69 Z" fill="url(#gold)"/>
+  <path d="M108 64 L96 59 L99 64 L96 69 Z" fill="url(#gold)"/>
+  <!-- Huevo místico en el centro -->
+  <path d="M64 36 C77 48 84 62 84 74 C84 86 75 94 64 94 C53 94 44 86 44 74 C44 62 51 48 64 36 Z" fill="url(#gem)" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- Filigrana de hojas/alas -->
+  <path d="M46 72 C55 68 64 78 64 90 C64 78 73 68 82 72" stroke="#f6df9b" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <circle cx="64" cy="59" r="5" fill="#f6df9b" fill-opacity="0.9"/>
+  <circle cx="64" cy="59" r="2.2" fill="#0d2624"/>
+</svg>

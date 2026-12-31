@@ -1,0 +1,95 @@
+/* Estilos del Motor Idle y Departamentos (Fase 5) */
+
+.idle-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.idle-dept-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.idle-dept-card.active-run {
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.idle-dept-card.pending-claim {
+  border-color: var(--accent-teal);
+  box-shadow: var(--shadow-teal-glow);
+}
+
+.idle-dept-card.incubation-card {
+  border-style: dashed;
+  border-color: var(--border-teal);
+}
+
+.idle-activity-box {
+  background: rgba(6, 14, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.idle-creature-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.idle-creature-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(6, 14, 14, 0.78);
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 12.5px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.idle-creature-option:hover:not(:disabled) {
+  border-color: var(--border-teal);
+}
+
+.idle-creature-option.selected {
+  border-color: var(--accent-gold);
+  background: rgba(217, 171, 86, 0.15);
+}
+
+.idle-creature-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.idle-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold);
+  flex-shrink: 0;
+}
+
+.idle-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}

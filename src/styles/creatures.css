@@ -1,0 +1,513 @@
+/* Estilos del Motor de Criaturas, Bestiario y Colección (Fase 2) */
+
+@keyframes rainbowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* Nombre degradado arcoíris para criaturas variocolor */
+.variocolor-name {
+  background: linear-gradient(
+    90deg,
+    #ff94d4 0%,
+    #ffd77a 22%,
+    #8ef5b4 45%,
+    #7bd8ff 68%,
+    #c99dff 86%,
+    #ff94d4 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowShift 4.5s ease-in-out infinite;
+  font-weight: 700;
+}
+
+/* Selector superior Colección / Bestiario */
+.creature-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tab-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 18, 17, 0.8);
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.tab-switch-btn:hover {
+  color: var(--text-primary);
+  background: rgba(217, 171, 86, 0.08);
+}
+
+.tab-switch-btn.active {
+  color: var(--accent-gold-bright);
+  background: linear-gradient(135deg, rgba(217, 171, 86, 0.24) 0%, rgba(87, 214, 192, 0.14) 100%);
+  border-color: var(--border-gold);
+}
+
+/* Barra de filtros de la colección */
+.filters-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.filter-select {
+  background: rgba(6, 14, 14, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: var(--accent-gold);
+}
+
+/* Tarjetas visuales de criaturas y bestiario */
+.creature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.creature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(16, 33, 31, 0.86) 0%, rgba(7, 15, 15, 0.94) 100%);
+  border: 1px solid var(--rarity-border, var(--border-subtle));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 22px var(--rarity-glow, transparent);
+  color: var(--text-primary);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.creature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 30px var(--rarity-glow, rgba(217, 171, 86, 0.2));
+}
+
+.creature-card.variocolor {
+  border-color: rgba(255, 179, 232, 0.7);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(123, 216, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 224, 138, 0.28);
+}
+
+.creature-art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(36, 68, 63, 0.55), #060d0d 85%);
+}
+
+.creature-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.creature-card:hover .creature-art-img {
+  transform: scale(1.04);
+}
+
+.creature-art-img.silhouette {
+  filter: brightness(0) contrast(1.2) blur(1px);
+  opacity: 0.38;
+}
+
+.creature-unknown-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 46px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 217, 152, 0.65);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.creature-art-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 13, 13, 0.04) 45%, rgba(6, 13, 13, 0.88) 100%);
+  pointer-events: none;
+}
+
+.variocolor-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #9ef7ff 45%, transparent 100%);
+  box-shadow: 0 0 10px #ffd8fb;
+  animation: sparklePulse 2.4s ease-in-out infinite;
+}
+
+.creature-badges-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(7, 16, 16, 0.84);
+  border: 1px solid var(--rarity-border, var(--border-subtle));
+  color: var(--rarity-color, var(--text-primary));
+  backdrop-filter: blur(8px);
+}
+
+.shiny-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #101717;
+  background: linear-gradient(90deg, #ff9ee0, #ffe08a, #94f7c8, #8fdcff);
+}
+
+.level-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(7, 16, 16, 0.86);
+  border: 1px solid rgba(217, 171, 86, 0.45);
+  color: var(--accent-gold-bright);
+}
+
+.creature-card-body {
+  padding: 14px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.creature-card-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.creature-card-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.creature-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mini-stat {
+  background: rgba(6, 13, 13, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.mini-stat span {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mini-stat strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.discovery-indicators {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.discovery-chip {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  background: rgba(6, 13, 13, 0.6);
+}
+
+.discovery-chip.found {
+  color: var(--accent-teal);
+  border-color: var(--border-teal);
+  background: var(--accent-teal-soft);
+}
+
+.discovery-chip.found-shiny {
+  color: #ffe299;
+  border-color: rgba(255, 179, 232, 0.58);
+  background: linear-gradient(90deg, rgba(255, 148, 212, 0.16), rgba(123, 216, 255, 0.16));
+}
+
+/* Progreso del bestiario */
+.bestiary-progress-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(6, 13, 13, 0.85);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-teal) 0%, var(--accent-gold) 100%);
+  transition: width 0.35s ease;
+}
+
+/* Modal / Ficha detallada de criatura */
+.creature-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(3, 8, 8, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.creature-modal {
+  width: 100%;
+  max-width: 920px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #0f2120 0%, #071010 100%);
+  border: 1px solid var(--rarity-border, var(--border-gold));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 36px var(--rarity-glow, transparent);
+}
+
+.creature-modal-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+}
+
+.creature-modal-art-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #071010;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.creature-modal-content {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.creature-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.stat-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.stat-bar-row {
+  display: grid;
+  grid-template-columns: 125px 1fr 78px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.stat-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(6, 13, 13, 0.85);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold-bright));
+}
+
+.detail-section-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+  margin-bottom: 6px;
+}
+
+.detail-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-item-box {
+  background: rgba(6, 14, 14, 0.68);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+
+.detail-item-box strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.detail-item-box span {
+  color: var(--text-secondary);
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(9, 22, 21, 0.72);
+  border: 1px dashed var(--border-teal);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 820px) {
+  .creature-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creature-modal-art-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .stat-bar-row {
+    grid-template-columns: 112px 1fr 68px;
+  }
+}

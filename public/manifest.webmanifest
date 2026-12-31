@@ -1,0 +1,27 @@
+{
+  "name": "MAGIZOOLOGIST",
+  "short_name": "MAGIZOOLOGIST",
+  "description": "Juego web de colección, exploración, gestión y cuidado de criaturas mágicas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#091111",
+  "theme_color": "#0b1514",
+  "lang": "es",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/magizoologist-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/magizoologist-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
